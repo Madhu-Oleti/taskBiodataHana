@@ -1,0 +1,28 @@
+applications:
+- name: taskBiodataHana
+  path: target/taskBiodataHana-0.0.1-SNAPSHOT.war
+  memory: 1G
+  buildpacks:
+  - java_buildpack
+  routes:
+    - route: https://taskBiodataHana-zany-puku-tb.cfapps.us10-001.hana.ondemand.com
+  env:
+   JBP_CONFIG_OPEN_JDK_JRE: '{ jre: { version: 17.+ } }'
+  SPRING_DATASOURCE_URL: 'jdbc:sap://0e958835-ec02-4e3f-82e0-3ca3fdfa7bd1.hana.trial-us10.hanacloud.ondemand.com:443/?databaseName=<database-name>'
+  SPRING_DATASOURCE_USERNAME: 'USR_F2A1VPBWRK3VSYCV9K0K1LERN'
+  SPRING_DATASOURCE_PASSWORD: 'Vd3H3tzHB18W0w4vu76uQkN6dNNaaGCSHDTQnZOvAEPu4y3lCoZzV9GqI.fQFAlsWEG_ezK2q2v58nUBq6V6EM27F7fmrgcJQfTa5LjirsMwp9WI6F_i2aPYpFnFmILm'
+  SPRING_DATASOURCE_DRIVERCLASSNAME: 'com.sap.db.jdbc.Driver'
+  SPRING_JPA_DATABASE_PLATFORM: 'org.hibernate.dialect.HANAColumnStoreDialect'
+#
+#applications:
+#  - name: taskBiodataHana
+#    memory: 1G
+#    path: target/taskBiodataHana-0.0.1-SNAPSHOT.war
+#    buildpacks:
+#      - java_buildpack
+#    env:
+#      SPRING_PROFILES_ACTIVE: production
+#      DATABASE_URL: jdbc:sap://4c4a33f1-d006-4ca2-a646-d39a9fe3c479.hana.trial-us10.hanacloud.ondemand.com:443/
+#      OTHER_ENV_VAR: other-value
+#    routes:
+#      - route: 4c4a33f1-d006-4ca2-a646-d39a9fe3c479.hana.trial-us10.hanacloud.ondemand.com
